@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <title>Perde Görselleştirme - Profesyonel</title>
+    <link rel="stylesheet" href="css/main.css">
+    <link rel="stylesheet" href="css/login.css">
+    <link rel="stylesheet" href="css/app.css">
+</head>
+<body>
+    <!-- Login Ekranı -->
+    <div id="login-screen" class="screen active">
+        <div class="login-container">
+            <div class="login-header">
+                <h1>Perde Profesyonel</h1>
+                <p>Tablet Görselleştirme Sistemi</p>
+            </div>
+            <form id="login-form" class="login-form">
+                <div class="form-group">
+                    <label for="username">Kullanıcı Adı</label>
+                    <input type="text" id="username" name="username" required autocomplete="username">
+                </div>
+                <div class="form-group">
+                    <label for="password">Şifre</label>
+                    <input type="password" id="password" name="password" required autocomplete="current-password">
+                </div>
+                <button type="submit" class="btn-primary btn-large">Giriş Yap</button>
+                <div id="login-error" class="error-message hidden"></div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Ana Uygulama Ekranı -->
+    <div id="app-screen" class="screen">
+        <!-- Üst Bar -->
+        <header class="app-header">
+            <div class="header-left">
+                <h2>Perde Görselleştirme</h2>
+            </div>
+            <div class="header-right">
+                <button id="logout-btn" class="btn-secondary">Çıkış</button>
+            </div>
+        </header>
+
+        <!-- Ana İçerik -->
+        <main class="app-main">
+            <!-- Sol Panel: Kontroller -->
+            <aside class="control-panel">
+                <section class="panel-section">
+                    <h3>Fotoğraf</h3>
+                    <div class="photo-controls">
+                        <button id="camera-btn" class="btn-primary btn-block">
+                            📷 Kamera ile Çek
+                        </button>
+                        <button id="gallery-btn" class="btn-primary btn-block">
+                            🖼️ Galeriden Seç
+                        </button>
+                        <button id="remove-photo-btn" class="btn-secondary btn-block" disabled>
+                            ❌ Fotoğrafı Kaldır
+                        </button>
+                    </div>
+                </section>
+
+                <section class="panel-section">
+                    <h3>Perde Seçimi</h3>
+                    <div class="curtain-controls">
+                        <select id="curtain-type-select" class="select-input">
+                            <option value="">Perde Türü Seçin</option>
+                            <option value="tul">Tül</option>
+                            <option value="fon">Fon</option>
+                            <option value="stor">Stor</option>
+                            <option value="zebra">Zebra</option>
+                            <option value="plise">Plise</option>
+                            <option value="dikey">Dikey</option>
+                        </select>
+                        <div id="color-selector" class="color-selector hidden"></div>
+                        <div id="layer-manager" class="layer-manager"></div>
+                    </div>
+                </section>
+
+            </aside>
+
+            <!-- Merkez: Render Alanı -->
+            <section class="render-area">
+                <div id="canvas-container" class="canvas-container">
+                    <canvas id="main-canvas"></canvas>
+                    <div id="canvas-overlay" class="canvas-overlay">
+                        <p class="placeholder-text">Fotoğraf yükleyin veya çekin</p>
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <!-- Gizli Input (Fotoğraf yükleme için) -->
+    <input type="file" id="file-input" accept="image/*" capture="environment" style="display: none;">
+
+    <!-- Scripts -->
+    <script src="js/core/auth.js"></script>
+    <script src="js/core/router.js"></script>
+    <script src="js/rendering/perspective-utils.js"></script>
+    <script src="js/rendering/canvas-manager.js"></script>
+    <script src="js/rendering/curtain-renderer.js"></script>
+    <script src="js/catalog/curtain-types.js"></script>
+    <script src="js/catalog/fabric-data.js"></script>
+    <script src="js/ui/photo-handler.js"></script>
+    <script src="js/ui/layer-manager.js"></script>
+    <script src="js/ui/curtain-selector.js"></script>
+    <script src="js/ui/size-handler.js"></script>
+    <script src="js/app.js"></script>
+</body>
+</html>
